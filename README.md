@@ -19,3 +19,9 @@ venv\Scripts\activate
 
 pip install -r requirements.txt
 uvicorn main:app --reload
+
+
+## 1. Backend Setup
+cd frontend
+npm install
+npm run dev

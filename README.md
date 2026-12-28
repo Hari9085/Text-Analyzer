@@ -11,7 +11,7 @@ A full-stack web application that analyzes user-provided text and returns **char
 Text-Analyzer/
 ├── backend/
 │   ├── main.py
-│   └── requirements.txt
+│   └── requirement.txt
 ├── frontend/
 │   ├── src/
 │   │   ├── App.jsx
@@ -41,7 +41,7 @@ python -m venv venv
 source venv/bin/activate
 -------------------------------------
 # Install dependencies
-pip install -r requirements.txt
+pip install -r requirement.txt
 ------------------------------------
 # Run the FastAPI server
 uvicorn main:app --reload

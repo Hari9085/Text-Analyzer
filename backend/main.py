@@ -1,3 +1,4 @@
+import os
 import re
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -5,15 +6,16 @@ from pydantic import BaseModel, Field
 
 app = FastAPI(title="Mini Text Analyzer API", version="1.0.0")
 
-# Enable CORS so the Vite React frontend can communicate with the API
+raw_origins = os.getenv("CORS_ORIGINS", "")
+origins = [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 
 class AnalyzeRequest(BaseModel):
     text: str = Field(..., min_length=1, description="The text to analyze")

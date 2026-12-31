@@ -1,6 +1,4 @@
 # Mini Text Analyzer
-
-<<<<<<< HEAD
 A full-stack web application that analyzes user-provided text and returns **character, word, sentence, paragraph, and space counts** via a FastAPI backend, styled with React, Vite, and Tailwind CSS.
 
 ## Tech Stack
